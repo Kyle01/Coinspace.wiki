@@ -1,29 +1,43 @@
-`
-###Schema
 
-##Users 
-| Column Name   | datayype    | Detail  |
-| ------------- |:-------------:| -----:|
-| ID      			  | Integer     | primary ID |
-| username 				| String      |   not, null unique |
-| password_digest | string      |    not null |
-| portfolioID | integer      |    foreignID |
+#Schema
 
+##Users
+Column Name     | Datatype    | Detail
+-------------   |-------------| --------------------
+ID              | Integer     | primary ID
+username        | String      | not null, unique
+password_digest | string      | not null
 
-##Portfolio 
-| Column Name   | datayype    | Detail  |
-| ------------- |:-------------:| -----:|
-| ID      			  | Integer     | primary ID |
-| userId 				| String      |   foreignId |
-| transactions | [date, coin, amount]   |    not null |
-| positions |     				  |    not null |
+##Portfolio
+Column Name     | Datatype    | Detail
+-------------   |-------------| ---------------------
+ID              | Integer     | primary ID |
+userId          | String      | foreignId
 
 
-##Coins 
-| Column Name   | datayype    | Detail  |
-| ------------- |:-------------:| -----:|
-| ID      			  | Integer     | primary ID |
-| Price 				| Price      |   custom data type |
-| historical Price | array(of prices)      |  |
+##Positions
+Column Name     | Datatype    | Detail
+-------------   |-------------| ---------------------
+ID              | Integer     | primary ID
+portfolioID     | String      | foreignId
+name            | String      | no null
+Size            | float       | no null
 
-`
+##transactions
+Column Name     | Datatype    | Detail
+-------------   |-------------| ---------------------
+ID              | Integer     | primary ID
+portfolioID     | String      | foreignId
+name            | String      | not null
+price           | float       | not null
+size            | String      | not null
+buy?            | boolean     | not null
+timeStamps      | date        | not null
+
+##Coins
+Column Name      | Datatype          | Detail
+-------------    |-------------      | ---------------------
+ID               | Integer           | primary ID
+name             | String            | not null
+Price            | Price             | custom data type(float, date)
+historical Price | array(of prices)  | no null
