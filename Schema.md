@@ -1,40 +1,40 @@
 
-#Schema
+# Schema #
 
-##Users
+## Users ##
 Column Name     | Datatype    | Detail
 -------------   |-------------| --------------------
 ID              | Integer     | primary ID
 username        | String      | not null, unique
 password_digest | string      | not null
 
-##Portfolio
+## Portfolio ##
 Column Name     | Datatype    | Detail
 -------------   |-------------| ---------------------
-ID              | Integer     | primary ID |
-userId          | String      | foreignId
+ID              | Integer     | primary ID 
+userId          | String      | foreign Id
 
 
-##Positions
+## Positions ##
 Column Name     | Datatype    | Detail
--------------   |-------------| ---------------------
+-------------   |-------------| ----------------
 ID              | Integer     | primary ID
-portfolioID     | String      | foreignId
+portfolioID     | String      | foreign Id
 name            | String      | no null
 Size            | float       | no null
 
-##transactions
+## transactions ##
 Column Name     | Datatype    | Detail
 -------------   |-------------| ---------------------
 ID              | Integer     | primary ID
-portfolioID     | String      | foreignId
+portfolioID     | String      | foreign Id
 name            | String      | not null
 price           | float       | not null
 size            | String      | not null
 buy?            | boolean     | not null
 timeStamps      | date        | not null
 
-##Coins
+## Coins ##
 Column Name      | Datatype          | Detail
 -------------    |-------------      | ---------------------
 ID               | Integer           | primary ID
