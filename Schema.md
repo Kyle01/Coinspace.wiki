@@ -11,7 +11,7 @@ password_digest | string      | not null
 ## Portfolio ##
 Column Name     | Datatype    | Detail
 -------------   |-------------| ---------------------
-ID              | Integer     | primary ID 
+ID              | Integer     | primary ID
 userId          | String      | foreign Id
 
 
@@ -41,3 +41,12 @@ ID               | Integer           | primary ID
 name             | String            | not null
 Price            | Price             | custom data type(float, date)
 historical Price | array(of prices)  | no null
+
+
+#### Notes ####
+* User will have one portfolio
+* Portfolio will belong to one user
+* Portfolio will have many positions
+* Portfolio will have many transactions
+* Position will have one coin 
+* Transactions will have one coin
