@@ -112,4 +112,5 @@
   errors: {
     ....
   }
+  session: { currentUserId: 2 }
 }
