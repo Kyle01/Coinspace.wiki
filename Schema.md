@@ -1,52 +1,69 @@
 
 # Schema #
 
-## Users ##
-Column Name     | Datatype    | Detail
+## `Users` ##
+column name     | data type   | details
 -------------   |-------------| --------------------
-ID              | Integer     | primary ID
-username        | String      | not null, unique
+id              | integer     | primary ID
+username        | string      | not null, indexed, unique
 password_digest | string      | not null
+session_token   | string      | not null, indexed, unique
+created_at      | datetime    | not null
+updated_at      | datetime    | not null
 
-## Portfolio ##
-Column Name     | Datatype    | Detail
+* index on `username, unique: true`
+* index on `session_token, unique: true`
+
+## `Portfolio` ##
+column name     | data type   | details
 -------------   |-------------| ---------------------
-ID              | Integer     | primary ID
+id              | Integer     | primary ID, index, unique
 userId          | String      | foreign Id
+created_at      | datetime    | not null
+updated_at      | datetime    | not null
 
+* `userId` references `users`
+* index on `id, unique: true`
 
-## Positions ##
-Column Name     | Datatype    | Detail
+## `Positions` ##
+column name     | data type   | details
 -------------   |-------------| ----------------
-ID              | Integer     | primary ID
-portfolioID     | String      | foreign Id
+id              | Integer     | primary ID, indexed, unique
+portfolioId     | Integer     | foreign Id
 name            | String      | no null
-Size            | float       | no null
+size            | float       | no null
+created_at      | datetime    | not null
+updated_at      | datetime    | not null
 
-## transactions ##
-Column Name     | Datatype    | Detail
+
+* index on `id, unique: true`
+* `portfolioId` references `portfolios`
+
+## `Transactions` ##
+column name     | data type   | details
 -------------   |-------------| ---------------------
-ID              | Integer     | primary ID
-portfolioID     | String      | foreign Id
-name            | String      | not null
+id              | Integer     | primary ID, indexed, unique
+portfolioId     | Integer     | foreign Id
+coinId          | String      | foreign Id
 price           | float       | not null
 size            | String      | not null
 buy?            | boolean     | not null
 timeStamps      | date        | not null
+created_at      | datetime    | not null
+updated_at      | datetime    | not null
 
-## Coins ##
-Column Name      | Datatype          | Detail
--------------    |-------------      | ---------------------
-ID               | Integer           | primary ID
-name             | String            | not null
-Price            | Price             | custom data type(float, date)
-historical Price | array(of prices)  | no null
+* index on `id, unique: true`
+* `portfolioId` references `portfolios`
+* `coinId` references `Coins`
 
+## `Coins` ##
+column name     | data type         | details
+-------------   |-------------      | ---------------------
+id              | Integer           | primary ID
+name            | String            | not null, indexed
+Price           | Price             | custom data type(float, date)
+historicalPrice | array(of prices)  | no null
+created_at      | datetime          | not null
+updated_at      | datetime          | not null
 
-#### Notes ####
-* User will have one portfolio
-* Portfolio will belong to one user
-* Portfolio will have many positions
-* Portfolio will have many transactions
-* Position will have one coin 
-* Transactions will have one coin
+* index on `name, unique: true`
