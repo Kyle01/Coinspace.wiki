@@ -10,10 +10,21 @@ Our components are organized as follows:
 
 The following routes, defined in App, will render components between Navbar and Footer
 
-* /Portfolio
+* /dashboard
+  * home page. Provides information on coins, transactions, and holdings
 * /login
 * /signup
-* /transactions
-  * historical transactions
 * /transaction
+  * make a buy or sell order
+* /transactions
   * make new transaction form
+* /bitcoin
+  * get charting information for coin
+* /ethereum
+  * get charting information for coin
+* /litecoin
+  * get charting information for coin
+* /bitcoincash
+  * get charting information for coin
+* /account
+  * get details on portfolio, including transactions
