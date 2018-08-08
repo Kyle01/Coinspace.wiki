@@ -1,4 +1,4 @@
-### MVP Features ###
+# MVP Features
 
 Coinspace, a Coinbase clone, is a cryptocurrecy exchange application that allows users to buy and sell bitcoin, ethereum, litecoin, and bitcoin cash.
 
