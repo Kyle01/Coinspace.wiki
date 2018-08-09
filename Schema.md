@@ -21,7 +21,7 @@ id              | Integer     | primary ID, indexed, unique
 userId          | Integer     | foreign Id
 coin            | String      | not null, verified string
 price           | float       | not null
-size            | String      | not null
+size            | float       | not null
 buy?            | boolean     | not null
 created_at      | datetime    | not null
 updated_at      | datetime    | not null
