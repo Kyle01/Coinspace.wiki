@@ -2,7 +2,7 @@
 # Schema #
 
 ## `Users` ##
-column name     | data type   | details
+`column name`   | `data type` | `details`
 -------------   |-------------| --------------------
 id              | integer     | primary ID
 username        | string      | not null, indexed, unique
@@ -15,7 +15,7 @@ updated_at      | datetime    | not null
 * `portfolioId` references `portfolios`
 
 ## `Transactions` ##
-column name     | data type   | details
+`column name`   | `data type` | `details`
 -------------   |-------------| ---------------------
 id              | Integer     | primary ID, indexed, unique
 userId          | Integer     | foreign Id
@@ -29,7 +29,7 @@ updated_at      | datetime    | not null
 * index on `id, unique: true`
 
 ## `Bitcoin` ##
-column name     | data type         | details
+`column name`   | `data type`       | `details`
 -------------   |-------------      | ---------------------
 price           | Price             | float
 date            | datetime          | not null
@@ -37,7 +37,7 @@ created_at      | datetime          | not null
 updated_at      | datetime          | not null
 
 ## `Litecoin` ##
-column name     | data type         | details
+`column name`   | `data type`       | `details`
 -------------   |-------------      | ---------------------
 price           | Price             | float
 date            | datetime          | not null
@@ -45,7 +45,7 @@ created_at      | datetime          | not null
 updated_at      | datetime          | not null
 
 ## `Ethereum` ##
-column name     | data type         | details
+`column name`   | `data type`       | `details`
 -------------   |-------------      | ---------------------
 price           | Price             | float
 date            | datetime          | not null
@@ -53,7 +53,7 @@ created_at      | datetime          | not null
 updated_at      | datetime          | not null
 
 ## `Bitcoin_Cash` ##
-column name     | data type         | details
+`column name`   | `data type`       | `details`
 -------------   |-------------      | ---------------------
 price           | Price             | float
 date            | datetime          | not null
