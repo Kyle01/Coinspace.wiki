@@ -2,7 +2,7 @@ Welcome to the Coinspace wiki!
 
 ### Coinspace Design  Documents
 
-Coinspace Live
+[Coinspace Live](https://aa-coinspace.herokuapp.com/#/)
 
 * [MVP List](https://github.com/Kyle01/Coinspace/wiki/MVP-list)
 * [Schema](https://github.com/Kyle01/Coinspace/wiki/Schema)
